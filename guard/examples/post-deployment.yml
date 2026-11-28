@@ -1,0 +1,24 @@
+name: Check a deployed contract at its release block
+on:
+  workflow_dispatch:
+    inputs:
+      block:
+        description: Decimal Base block of the deployment
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.0
+        with:
+          lockfile: blockvellum.lock.json
+          block: ${{ inputs.block }}
+        env:
+          BLOCKVELLUM_ORIGIN: https://midas-api-staging.up.railway.app

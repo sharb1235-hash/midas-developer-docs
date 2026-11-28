@@ -1,0 +1,97 @@
+{
+  "requestId": "2a3f7e65-ac54-8673-a28a-defabfcbab13",
+  "serviceId": "contract",
+  "serviceVersion": "1.0.0",
+  "status": "ok",
+  "createdAt": "2026-11-28T23:16:24.271Z",
+  "observedAt": "2026-11-28T23:16:24.271Z",
+  "evidence": [
+    {
+      "id": "41e32fa1214b607a93dacaa2552d27ae06faffdd808c16bf536c5d4edb5a6a5b",
+      "sourceId": "operator-base-rpc",
+      "chainId": 8453,
+      "method": "eth_getStorageAt",
+      "blockNumber": 63581949,
+      "blockHash": "0x5a90317397961a1762ecd970ab1fd2aa20c6e47cfb5ab4f11f4b661e80239368",
+      "finality": "canonical-at-read",
+      "address": "0x4200000000000000000000000000000000000007",
+      "txHash": null,
+      "value": {
+        "field": "adminSlot",
+        "observed": "0x4200000000000000000000000000000000000018"
+      },
+      "retrievedAt": "2026-11-28T23:16:24.271Z"
+    },
+    {
+      "id": "770fb89e1aadd0109074a931687ca93605a5a570e483fcde7960c2dade4a4a21",
+      "sourceId": "operator-base-rpc",
+      "chainId": 8453,
+      "method": "eth_getStorageAt",
+      "blockNumber": 63581949,
+      "blockHash": "0x5a90317397961a1762ecd970ab1fd2aa20c6e47cfb5ab4f11f4b661e80239368",
+      "finality": "canonical-at-read",
+      "address": "0x4200000000000000000000000000000000000007",
+      "txHash": null,
+      "value": {
+        "field": "implementationSlot",
+        "observed": "0xFe016829CbD44B469a4Bb76Ed95343A9458DCbA6"
+      },
+      "retrievedAt": "2026-11-28T23:16:24.271Z"
+    },
+    {
+      "id": "ec92df09a5d484c0a5ff381b85e8c43903264070d018225b0301e16cec0ae729",
+      "sourceId": "operator-base-rpc",
+      "chainId": 8453,
+      "method": "eth_getCode",
+      "blockNumber": 63581949,
+      "blockHash": "0x5a90317397961a1762ecd970ab1fd2aa20c6e47cfb5ab4f11f4b661e80239368",
+      "finality": "canonical-at-read",
+      "address": "0x4200000000000000000000000000000000000007",
+      "txHash": null,
+      "value": {
+        "codeExists": true,
+        "codeHash": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35"
+      },
+      "retrievedAt": "2026-11-28T23:16:24.271Z"
+    }
+  ],
+  "coverage": {
+    "scope": "Offline Base Atlas observation of runtime bytecode and explicitly captured ERC-1967 storage fields.",
+    "asOf": "Historical block hash at acquisition."
+  },
+  "warnings": [],
+  "methodology": "base-rpc/1.0.0",
+  "limitations": [
+    "Rendered from retained public observations. Zero RPC calls were made to serve this file. Reproducing the original capture requires historical state.",
+    "Bytecode and slot reads describe the cited blocks. They do not establish security, ownership of keys, verified source or governance."
+  ],
+  "usage": {
+    "rpcCalls": 0
+  },
+  "resultDigest": "c7650fe831daee61112c932b29ec7fe7d387cc3e699fee118f7772bddc16abbc",
+  "normalizedInput": {
+    "chainId": 8453,
+    "address": "0x4200000000000000000000000000000000000007",
+    "block": 63581949,
+    "depth": "basic"
+  },
+  "result": {
+    "address": "0x4200000000000000000000000000000000000007",
+    "block": {
+      "number": 63581949,
+      "hash": "0x5a90317397961a1762ecd970ab1fd2aa20c6e47cfb5ab4f11f4b661e80239368",
+      "timestamp": "2026-11-28T22:59:25.000Z",
+      "finality": "canonical-at-read"
+    },
+    "codeExists": true,
+    "codeHash": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35",
+    "fields": {
+      "implementationSlot": "0xFe016829CbD44B469a4Bb76Ed95343A9458DCbA6",
+      "adminSlot": "0x4200000000000000000000000000000000000018"
+    },
+    "unavailableFields": [],
+    "heuristics": [
+      "A nonzero EIP-1967 implementation slot is consistent with a proxy."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+name: BlockVellum Guard
+description: Verify a reviewed blockchain dependency lock or a pinned Base contract expectation.
+inputs:
+  lockfile:
+    description: Repository-relative path to an approved blockvellum.lock.json
+  evidence:
+    description: One repository-relative evidence file per line for offline lock checks
+  as_of:
+    description: Historical reference UTC time, valid only with a numbered block
+  direct_rpc:
+    description: Set true to read your authorized provider from BLOCKVELLUM_RPC_URL
+  address:
+    description: Base contract address for a single pinned assertion
+  block:
+    description: Decimal historical Base block. Omit for a current finalized-head lock check.
+  code:
+    description: Expected runtime bytecode Keccak-256
+  implementation:
+    description: Expected EIP-1967 implementation slot address
+outputs:
+  digest:
+    description: SHA-256 of the approved manifest or the single asserted envelope
+  status:
+    description: Lock verdict PASS, DRIFT, UNKNOWN or UNSUPPORTED
+  blocking:
+    description: Whether the reviewed manifest policy fails the job
+runs:
+  using: node24
+  main: guard/action.mjs
+branding:
+  icon: check-circle
+  color: green

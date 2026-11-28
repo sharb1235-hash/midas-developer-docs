@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "state": "approved",
+  "methodology": "blockvellum-lock/1.0.0",
+  "policy": {
+    "maxAgeSeconds": 86400,
+    "requiredFinality": "canonical-at-read",
+    "minimumVerificationLevel": 1,
+    "onUnknown": "fail",
+    "onUnsupported": "fail"
+  },
+  "dependencies": [
+    {
+      "chainId": 8453,
+      "address": "0x4200000000000000000000000000000000000007",
+      "baseline": {
+        "blockNumber": 40000000,
+        "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+        "observedAt": "2026-11-28T23:16:18.899Z",
+        "reportDigest": "4d043c6edb608089557bbcf6827c6e8ddafbf61999a6369b3e7420dc841489f0"
+      },
+      "expect": {
+        "runtimeCodeHash": "0x1f958654ab06a152993e7a0ae7b6dbb0d4b19265cc9337b8789fe1353bd9dc35",
+        "implementationAddress": "0xc0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d3c0d30007",
+        "adminAddress": "0x4200000000000000000000000000000000000018"
+      }
+    }
+  ],
+  "captureDigest": "d4447f176b86b8db25259d12dedf925e232210ca4dd88ce79fdf326827281b1c"
+}

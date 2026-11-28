@@ -16,18 +16,16 @@ The Campaign II tools share the following public entry points.
 | [Contract Atlas](https://midas-api-staging.up.railway.app/atlas) | Review documented Base addresses, issuer references and pinned observations. |
 | [Watch](https://midas-api-staging.up.railway.app/watch) | Open a private account, inspect your watchlist and read the change inbox. Eligibility and checkout depend on the current environment. |
 
-## Run Guard
+## Verify a blockchain dependency lock
 
-Use Node.js 24. Guard reads evidence and verifies expectations without a wallet. Set the origin explicitly when using staging.
+Guard 1.1 checks an explicitly reviewed manifest against block-specific observations. The included Messenger example reproduces matching runtime and administrator fields alongside an actual implementation change. The client supports independent historical replay, current finalized-head checks, direct authorized Base RPC and private offline evidence. [Guard CLI and GitHub Action](guard/) · [Lock v1 specification](guard/LOCK.md) · [Machine-readable schema](guard/lock.schema.json)
 
 ```sh
-export BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app
-node guard/cli.mjs inspect 0x4200000000000000000000000000000000000006 40000000 > observation.json
-node guard/cli.mjs verify observation.json
-node guard/cli.mjs assert observation.json --code 0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c
+node guard/cli.mjs lock validate guard/examples/blockvellum.lock.json
+node guard/examples/agent-check.mjs
 ```
 
-In PowerShell, set `$env:BLOCKVELLUM_ORIGIN = 'https://midas-api-staging.up.railway.app'`. Guard includes a GitHub Action for checking a deployment against an explicit expected code hash or implementation. [Guard commands and workflow](guard/) · [MIT license for Guard](guard/LICENSE)
+The complete example shows the two historical checks, separate capture and approval, deterministic CI exits, and the evidence behind each field. For hosted reads during rollout, set `BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app`. [Historical implementation example and CI workflows](guard/examples/) · [MIT license](guard/LICENSE)
 
 ## Use the developer clients
 

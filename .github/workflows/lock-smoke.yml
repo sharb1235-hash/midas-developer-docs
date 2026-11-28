@@ -1,0 +1,31 @@
+name: Verify published BlockVellum Lock
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the release Action against the originating observation
+        id: baseline
+        uses: sharb1235-hash/midas-developer-docs@guard-v1.1.0
+        with:
+          lockfile: guard/examples/blockvellum.lock.json
+          evidence: guard/examples/messenger-before.json
+          block: '40000000'
+          as_of: '2026-11-28T23:17:00Z'
+      - name: Check baseline output and confirm the later observation shows drift
+        shell: bash
+        env:
+          STATUS: ${{ steps.baseline.outputs.status }}
+          BLOCKING: ${{ steps.baseline.outputs.blocking }}
+        run: |
+          test "$STATUS" = PASS && test "$BLOCKING" = false
+          code=0
+          node guard/cli.mjs lock check guard/examples/blockvellum.lock.json --evidence guard/examples/messenger-after.json --block 63581949 --as-of 2026-11-28T23:17:00Z > "$RUNNER_TEMP/observed.json" || code=$?
+          test "$code" = 1
+          jq -e '.status == "DRIFT" and .counts.DRIFT == 1 and .counts.PASS == 2' "$RUNNER_TEMP/observed.json"

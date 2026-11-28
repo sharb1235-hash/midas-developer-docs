@@ -1,0 +1,20 @@
+name: Verify approved baseline before release
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.0
+        with:
+          lockfile: guard/examples/blockvellum.lock.json
+          evidence: guard/examples/messenger-before.json
+          block: '40000000'
+          as_of: '2026-11-28T23:17:00Z'
