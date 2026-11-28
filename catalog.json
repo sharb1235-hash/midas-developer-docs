@@ -1,0 +1,3466 @@
+{
+  "mode": "historical-preview",
+  "services": [
+    {
+      "id": "contract",
+      "title": "Contract snapshot",
+      "description": "Observe bytecode at a pinned block. Standard depth also reads bounded token metadata, ownership and EIP-1967 slots.",
+      "path": "/v1/intelligence/contract",
+      "method": "POST",
+      "availability": "preview",
+      "version": "1.0.0",
+      "currency": "USDC",
+      "priceAtomic": "150000",
+      "assetDecimals": 6,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 8453
+              },
+              {
+                "type": "number",
+                "const": 84532
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "block": {
+            "default": "finalized",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "safe",
+                  "finalized"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          },
+          "depth": {
+            "default": "basic",
+            "type": "string",
+            "enum": [
+              "basic",
+              "standard"
+            ]
+          }
+        },
+        "required": [
+          "chainId",
+          "address"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "serviceId": {
+            "type": "string",
+            "const": "contract"
+          },
+          "serviceVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "operator-base-rpc"
+                },
+                "chainId": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 8453
+                    },
+                    {
+                      "type": "number",
+                      "const": 84532
+                    }
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                },
+                "blockNumber": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finality": {
+                  "type": "string"
+                },
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "txHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "sourceId",
+                "chainId",
+                "method",
+                "blockNumber",
+                "blockHash",
+                "finality",
+                "address",
+                "txHash",
+                "value",
+                "retrievedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "asOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "asOf"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methodology": {
+            "type": "string",
+            "const": "base-rpc/1.0.0"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "rpcCalls": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rpcCalls"
+            ],
+            "additionalProperties": false
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalizedInput": {
+            "type": "object",
+            "properties": {
+              "chainId": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 8453
+                  },
+                  {
+                    "type": "number",
+                    "const": 84532
+                  }
+                ]
+              },
+              "address": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              },
+              "block": {
+                "default": "finalized",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "safe",
+                      "finalized"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              },
+              "depth": {
+                "default": "basic",
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "standard"
+                ]
+              }
+            },
+            "required": [
+              "chainId",
+              "address",
+              "block",
+              "depth"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "address": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              },
+              "block": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "hash": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{64}$"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "finality": {
+                    "type": "string",
+                    "enum": [
+                      "finalized",
+                      "safe",
+                      "canonical-at-read"
+                    ]
+                  }
+                },
+                "required": [
+                  "number",
+                  "hash",
+                  "timestamp",
+                  "finality"
+                ],
+                "additionalProperties": false
+              },
+              "codeExists": {
+                "type": "boolean"
+              },
+              "codeHash": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fields": {
+                "type": "object",
+                "properties": {
+                  "symbol": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 48
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "decimals": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "totalSupply": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^(0|[1-9][0-9]{0,77})$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "owner": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "implementationSlot": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "adminSlot": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{40}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "unavailableFields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "heuristics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "address",
+              "block",
+              "codeExists",
+              "codeHash",
+              "fields",
+              "unavailableFields",
+              "heuristics"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestId",
+          "serviceId",
+          "serviceVersion",
+          "status",
+          "createdAt",
+          "observedAt",
+          "evidence",
+          "coverage",
+          "warnings",
+          "methodology",
+          "limitations",
+          "usage",
+          "resultDigest",
+          "normalizedInput",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "limits": {
+        "maxItems": 1,
+        "maxRpcResponseBytes": 2097152
+      },
+      "example": {
+        "chainId": 8453,
+        "address": "0x4200000000000000000000000000000000000006",
+        "block": 40000000,
+        "depth": "basic"
+      },
+      "outputExample": {
+        "requestId": "0f4f1d38-b1ed-4dff-8d16-2b4da324d7fe",
+        "serviceId": "contract",
+        "serviceVersion": "1.0.0",
+        "status": "ok",
+        "createdAt": "2026-11-28T21:14:16.211Z",
+        "observedAt": "2026-11-28T21:14:16.781Z",
+        "evidence": [
+          {
+            "id": "13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getCode",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": "0x4200000000000000000000000000000000000006",
+            "txHash": null,
+            "value": {
+              "codeExists": true,
+              "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c"
+            },
+            "retrievedAt": "2026-11-28T21:14:16.677Z"
+          }
+        ],
+        "coverage": {
+          "scope": "Observe bytecode at a pinned block. Standard depth also reads bounded token metadata, ownership and EIP-1967 slots.",
+          "asOf": "State defaults to the provider finalized head. A numbered block records canonical-at-read status."
+        },
+        "warnings": [],
+        "methodology": "base-rpc/1.0.0",
+        "limitations": [
+          "Code and public ABI values describe the selected block. Slot contents and metadata do not establish behavior, identity or security."
+        ],
+        "usage": {
+          "rpcCalls": 4
+        },
+        "resultDigest": "9b2b141ba3a186a9df4b944ccb3af5ebdf6ab4ea38e0c1ec7007a28e6cd04b0a",
+        "normalizedInput": {
+          "chainId": 8453,
+          "address": "0x4200000000000000000000000000000000000006",
+          "block": 40000000,
+          "depth": "basic"
+        },
+        "result": {
+          "address": "0x4200000000000000000000000000000000000006",
+          "block": {
+            "number": 40000000,
+            "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "timestamp": "2025-12-26T22:49:07.000Z",
+            "finality": "canonical-at-read"
+          },
+          "codeExists": true,
+          "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c",
+          "fields": {},
+          "unavailableFields": [],
+          "heuristics": []
+        }
+      }
+    },
+    {
+      "id": "contract-diff",
+      "title": "Contract change report",
+      "description": "Compare observed code and optional public metadata at two explicit block heights.",
+      "path": "/v1/intelligence/contract-diff",
+      "method": "POST",
+      "availability": "preview",
+      "version": "1.0.0",
+      "currency": "USDC",
+      "priceAtomic": "250000",
+      "assetDecimals": 6,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 8453
+              },
+              {
+                "type": "number",
+                "const": 84532
+              }
+            ]
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{40}$"
+          },
+          "fromBlock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "toBlock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "depth": {
+            "default": "basic",
+            "type": "string",
+            "enum": [
+              "basic",
+              "standard"
+            ]
+          }
+        },
+        "required": [
+          "chainId",
+          "address",
+          "fromBlock",
+          "toBlock"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "serviceId": {
+            "type": "string",
+            "const": "contract-diff"
+          },
+          "serviceVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "operator-base-rpc"
+                },
+                "chainId": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 8453
+                    },
+                    {
+                      "type": "number",
+                      "const": 84532
+                    }
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                },
+                "blockNumber": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finality": {
+                  "type": "string"
+                },
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "txHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "sourceId",
+                "chainId",
+                "method",
+                "blockNumber",
+                "blockHash",
+                "finality",
+                "address",
+                "txHash",
+                "value",
+                "retrievedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "asOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "asOf"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methodology": {
+            "type": "string",
+            "const": "base-rpc/1.0.0"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "rpcCalls": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rpcCalls"
+            ],
+            "additionalProperties": false
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalizedInput": {
+            "type": "object",
+            "properties": {
+              "chainId": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 8453
+                  },
+                  {
+                    "type": "number",
+                    "const": 84532
+                  }
+                ]
+              },
+              "address": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              },
+              "fromBlock": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "toBlock": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "depth": {
+                "default": "basic",
+                "type": "string",
+                "enum": [
+                  "basic",
+                  "standard"
+                ]
+              }
+            },
+            "required": [
+              "chainId",
+              "address",
+              "fromBlock",
+              "toBlock",
+              "depth"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "previous": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "block": {
+                    "type": "object",
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "hash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{64}$"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      "finality": {
+                        "type": "string",
+                        "enum": [
+                          "finalized",
+                          "safe",
+                          "canonical-at-read"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "number",
+                      "hash",
+                      "timestamp",
+                      "finality"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "codeExists": {
+                    "type": "boolean"
+                  },
+                  "codeHash": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "symbol": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 48
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "decimals": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalSupply": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,77})$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "owner": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "implementationSlot": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "adminSlot": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "unavailableFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "heuristics": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "address",
+                  "block",
+                  "codeExists",
+                  "codeHash",
+                  "fields",
+                  "unavailableFields",
+                  "heuristics"
+                ],
+                "additionalProperties": false
+              },
+              "current": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  "block": {
+                    "type": "object",
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "hash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{64}$"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      "finality": {
+                        "type": "string",
+                        "enum": [
+                          "finalized",
+                          "safe",
+                          "canonical-at-read"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "number",
+                      "hash",
+                      "timestamp",
+                      "finality"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "codeExists": {
+                    "type": "boolean"
+                  },
+                  "codeHash": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fields": {
+                    "type": "object",
+                    "properties": {
+                      "symbol": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 48
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "decimals": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "totalSupply": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,77})$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "owner": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "implementationSlot": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "adminSlot": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^0x[0-9a-fA-F]{40}$"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "unavailableFields": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "heuristics": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "address",
+                  "block",
+                  "codeExists",
+                  "codeHash",
+                  "fields",
+                  "unavailableFields",
+                  "heuristics"
+                ],
+                "additionalProperties": false
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "before": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "after": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "significance": {
+                      "type": "string",
+                      "enum": [
+                        "code",
+                        "control",
+                        "metadata"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "before",
+                    "after",
+                    "significance"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "uncompared": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "previous",
+              "current",
+              "changes",
+              "uncompared"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestId",
+          "serviceId",
+          "serviceVersion",
+          "status",
+          "createdAt",
+          "observedAt",
+          "evidence",
+          "coverage",
+          "warnings",
+          "methodology",
+          "limitations",
+          "usage",
+          "resultDigest",
+          "normalizedInput",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "limits": {
+        "maxItems": 1,
+        "maxRpcResponseBytes": 2097152
+      },
+      "example": {
+        "chainId": 8453,
+        "address": "0x4200000000000000000000000000000000000006",
+        "fromBlock": 39999999,
+        "toBlock": 40000000,
+        "depth": "basic"
+      },
+      "outputExample": {
+        "requestId": "fc054ddf-93c7-4b79-8153-798d18c68f9a",
+        "serviceId": "contract-diff",
+        "serviceVersion": "1.0.0",
+        "status": "ok",
+        "createdAt": "2026-11-28T21:14:16.789Z",
+        "observedAt": "2026-11-28T21:14:17.613Z",
+        "evidence": [
+          {
+            "id": "13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getCode",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": "0x4200000000000000000000000000000000000006",
+            "txHash": null,
+            "value": {
+              "codeExists": true,
+              "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c"
+            },
+            "retrievedAt": "2026-11-28T21:14:17.346Z"
+          },
+          {
+            "id": "d4755723548060a25cb221cfb4912c03ba70f9c7d1777fc616b04cec229a6e45",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getCode",
+            "blockNumber": 39999999,
+            "blockHash": "0x477ee81f34b23681b5b3d19d88eb6dfb917f53ab9b23a7d3e9439bf61cf23bbc",
+            "finality": "canonical-at-read",
+            "address": "0x4200000000000000000000000000000000000006",
+            "txHash": null,
+            "value": {
+              "codeExists": true,
+              "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c"
+            },
+            "retrievedAt": "2026-11-28T21:14:17.099Z"
+          }
+        ],
+        "coverage": {
+          "scope": "Compare observed code and optional public metadata at two explicit block heights.",
+          "asOf": "State defaults to the provider finalized head. A numbered block records canonical-at-read status."
+        },
+        "warnings": [],
+        "methodology": "base-rpc/1.0.0",
+        "limitations": [
+          "Compares endpoint observations. Intermediate changes can go undetected. Archive state must be available at both block hashes."
+        ],
+        "usage": {
+          "rpcCalls": 7
+        },
+        "resultDigest": "2bf309387c7a72547e0980ffc1e7bbf60ba8e212cf7e61a6c77c02eb89ac3d04",
+        "normalizedInput": {
+          "chainId": 8453,
+          "address": "0x4200000000000000000000000000000000000006",
+          "fromBlock": 39999999,
+          "toBlock": 40000000,
+          "depth": "basic"
+        },
+        "result": {
+          "previous": {
+            "address": "0x4200000000000000000000000000000000000006",
+            "block": {
+              "number": 39999999,
+              "hash": "0x477ee81f34b23681b5b3d19d88eb6dfb917f53ab9b23a7d3e9439bf61cf23bbc",
+              "timestamp": "2025-12-26T22:49:05.000Z",
+              "finality": "canonical-at-read"
+            },
+            "codeExists": true,
+            "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c",
+            "fields": {},
+            "unavailableFields": [],
+            "heuristics": []
+          },
+          "current": {
+            "address": "0x4200000000000000000000000000000000000006",
+            "block": {
+              "number": 40000000,
+              "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+              "timestamp": "2025-12-26T22:49:07.000Z",
+              "finality": "canonical-at-read"
+            },
+            "codeExists": true,
+            "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c",
+            "fields": {},
+            "unavailableFields": [],
+            "heuristics": []
+          },
+          "changes": [],
+          "uncompared": []
+        }
+      }
+    },
+    {
+      "id": "transaction",
+      "title": "Transaction evidence",
+      "description": "Check transaction membership and receipt status, summarize gas and decode bounded Transfer-layout events.",
+      "path": "/v1/intelligence/transaction",
+      "method": "POST",
+      "availability": "preview",
+      "version": "1.0.0",
+      "currency": "USDC",
+      "priceAtomic": "150000",
+      "assetDecimals": 6,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 8453
+              },
+              {
+                "type": "number",
+                "const": 84532
+              }
+            ]
+          },
+          "txHash": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        },
+        "required": [
+          "chainId",
+          "txHash"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "serviceId": {
+            "type": "string",
+            "const": "transaction"
+          },
+          "serviceVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "operator-base-rpc"
+                },
+                "chainId": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 8453
+                    },
+                    {
+                      "type": "number",
+                      "const": 84532
+                    }
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                },
+                "blockNumber": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finality": {
+                  "type": "string"
+                },
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "txHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "sourceId",
+                "chainId",
+                "method",
+                "blockNumber",
+                "blockHash",
+                "finality",
+                "address",
+                "txHash",
+                "value",
+                "retrievedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "asOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "asOf"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methodology": {
+            "type": "string",
+            "const": "base-rpc/1.0.0"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "rpcCalls": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rpcCalls"
+            ],
+            "additionalProperties": false
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalizedInput": {
+            "type": "object",
+            "properties": {
+              "chainId": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 8453
+                  },
+                  {
+                    "type": "number",
+                    "const": 84532
+                  }
+                ]
+              },
+              "txHash": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{64}$"
+              }
+            },
+            "required": [
+              "chainId",
+              "txHash"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "txHash": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{64}$"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "unobserved",
+                  "pending",
+                  "mined"
+                ]
+              },
+              "from": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "to": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{40}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "block": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "hash": {
+                        "type": "string",
+                        "pattern": "^0x[0-9a-fA-F]{64}$"
+                      },
+                      "timestamp": {
+                        "type": "string",
+                        "format": "date-time",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                      },
+                      "finality": {
+                        "type": "string",
+                        "enum": [
+                          "finalized",
+                          "safe",
+                          "canonical-at-read"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "number",
+                      "hash",
+                      "timestamp",
+                      "finality"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "receiptStatus": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "success",
+                      "reverted"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "gasUsed": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,77})$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "transfers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "emitter": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "from": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "erc20-layout",
+                        "erc721-layout"
+                      ]
+                    },
+                    "value": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,77})$"
+                    },
+                    "logIndex": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "emitter",
+                    "from",
+                    "to",
+                    "kind",
+                    "value",
+                    "logIndex"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "logCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "omittedLogs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "txHash",
+              "state",
+              "from",
+              "to",
+              "block",
+              "receiptStatus",
+              "gasUsed",
+              "transfers",
+              "logCount",
+              "omittedLogs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestId",
+          "serviceId",
+          "serviceVersion",
+          "status",
+          "createdAt",
+          "observedAt",
+          "evidence",
+          "coverage",
+          "warnings",
+          "methodology",
+          "limitations",
+          "usage",
+          "resultDigest",
+          "normalizedInput",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "limits": {
+        "maxItems": 1,
+        "maxRpcResponseBytes": 2097152
+      },
+      "example": {
+        "chainId": 8453,
+        "txHash": "0xafc93c7bbcc25881500fdb1b7890fdea231bab4d847a63306f1b970f6431c9f9"
+      },
+      "outputExample": {
+        "requestId": "74dc6d67-6960-43f8-ade5-aadc13a7c563",
+        "serviceId": "transaction",
+        "serviceVersion": "1.0.0",
+        "status": "ok",
+        "createdAt": "2026-11-28T21:14:17.626Z",
+        "observedAt": "2026-11-28T21:14:17.991Z",
+        "evidence": [
+          {
+            "id": "1a092bd6ffd75ba1ca76537128bd5a73921da470b09ec1659ed20e048a5c64fa",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getTransactionByHash",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": null,
+            "txHash": "0xafc93c7bbcc25881500fdb1b7890fdea231bab4d847a63306f1b970f6431c9f9",
+            "value": {
+              "from": "0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
+              "to": "0x4200000000000000000000000000000000000015",
+              "transactionIndex": 0
+            },
+            "retrievedAt": "2026-11-28T21:14:17.991Z"
+          },
+          {
+            "id": "e7afdd96ed78fb9560dd88ccff6592a930731fbbbed0c6742574a84ea428580e",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getTransactionReceipt",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": null,
+            "txHash": "0xafc93c7bbcc25881500fdb1b7890fdea231bab4d847a63306f1b970f6431c9f9",
+            "value": {
+              "status": "success",
+              "gasUsed": "46230",
+              "logCount": 0
+            },
+            "retrievedAt": "2026-11-28T21:14:17.991Z"
+          }
+        ],
+        "coverage": {
+          "scope": "Check transaction membership and receipt status, summarize gas and decode bounded Transfer-layout events.",
+          "asOf": "State defaults to the provider finalized head. A numbered block records canonical-at-read status."
+        },
+        "warnings": [],
+        "methodology": "base-rpc/1.0.0",
+        "limitations": [
+          "A missing transaction means the provider did not observe it. Mined results describe canonical membership at read time. Matching event layouts do not establish token compliance. At most the first 128 receipt logs are examined. Internal calls are outside coverage."
+        ],
+        "usage": {
+          "rpcCalls": 4
+        },
+        "resultDigest": "17030636f113eb70348d7a4b8ae603327625773f94249ef475b6469fd151d51c",
+        "normalizedInput": {
+          "chainId": 8453,
+          "txHash": "0xafc93c7bbcc25881500fdb1b7890fdea231bab4d847a63306f1b970f6431c9f9"
+        },
+        "result": {
+          "txHash": "0xafc93c7bbcc25881500fdb1b7890fdea231bab4d847a63306f1b970f6431c9f9",
+          "state": "mined",
+          "from": "0xDeaDDEaDDeAdDeAdDEAdDEaddeAddEAdDEAd0001",
+          "to": "0x4200000000000000000000000000000000000015",
+          "block": {
+            "number": 40000000,
+            "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "timestamp": "2025-12-26T22:49:07.000Z",
+            "finality": "canonical-at-read"
+          },
+          "receiptStatus": "success",
+          "gasUsed": "46230",
+          "transfers": [],
+          "logCount": 0,
+          "omittedLogs": 0
+        }
+      }
+    },
+    {
+      "id": "onchain-claims",
+      "title": "Onchain claim verification",
+      "description": "Evaluate up to eight contract-existence, native-balance or transaction-success assertions at a shared reference block.",
+      "path": "/v1/verify/onchain-claims",
+      "method": "POST",
+      "availability": "preview",
+      "version": "1.0.0",
+      "currency": "USDC",
+      "priceAtomic": "250000",
+      "assetDecimals": 6,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 8453
+              },
+              {
+                "type": "number",
+                "const": 84532
+              }
+            ]
+          },
+          "claims": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "contract-exists"
+                    },
+                    "address": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "expected": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "address",
+                    "expected"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "native-balance"
+                    },
+                    "address": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "expectedWei": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,77})$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "address",
+                    "expectedWei"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "transaction-success"
+                    },
+                    "txHash": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "txHash"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "const": "erc1155-balance"
+                    },
+                    "address": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "tokenId": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,77})$"
+                    },
+                    "expectedBalance": {
+                      "type": "string",
+                      "pattern": "^(0|[1-9][0-9]{0,77})$"
+                    },
+                    "owner": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "address",
+                    "tokenId",
+                    "expectedBalance",
+                    "owner"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "block": {
+            "default": "finalized",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "safe",
+                  "finalized"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "required": [
+          "chainId",
+          "claims"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "serviceId": {
+            "type": "string",
+            "const": "onchain-claims"
+          },
+          "serviceVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "operator-base-rpc"
+                },
+                "chainId": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 8453
+                    },
+                    {
+                      "type": "number",
+                      "const": 84532
+                    }
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                },
+                "blockNumber": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finality": {
+                  "type": "string"
+                },
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "txHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "sourceId",
+                "chainId",
+                "method",
+                "blockNumber",
+                "blockHash",
+                "finality",
+                "address",
+                "txHash",
+                "value",
+                "retrievedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "asOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "asOf"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methodology": {
+            "type": "string",
+            "const": "base-rpc/1.0.0"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "rpcCalls": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rpcCalls"
+            ],
+            "additionalProperties": false
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalizedInput": {
+            "type": "object",
+            "properties": {
+              "chainId": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 8453
+                  },
+                  {
+                    "type": "number",
+                    "const": 84532
+                  }
+                ]
+              },
+              "claims": {
+                "minItems": 1,
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "contract-exists"
+                        },
+                        "address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{40}$"
+                        },
+                        "expected": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "address",
+                        "expected"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "native-balance"
+                        },
+                        "address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{40}$"
+                        },
+                        "expectedWei": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,77})$"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "address",
+                        "expectedWei"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "transaction-success"
+                        },
+                        "txHash": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{64}$"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "txHash"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "erc1155-balance"
+                        },
+                        "address": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{40}$"
+                        },
+                        "tokenId": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,77})$"
+                        },
+                        "expectedBalance": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]{0,77})$"
+                        },
+                        "owner": {
+                          "type": "string",
+                          "pattern": "^0x[0-9a-fA-F]{40}$"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "address",
+                        "tokenId",
+                        "expectedBalance",
+                        "owner"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "block": {
+                "default": "finalized",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "safe",
+                      "finalized"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              }
+            },
+            "required": [
+              "chainId",
+              "claims",
+              "block"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "block": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "hash": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{64}$"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "finality": {
+                    "type": "string",
+                    "enum": [
+                      "finalized",
+                      "safe",
+                      "canonical-at-read"
+                    ]
+                  }
+                },
+                "required": [
+                  "number",
+                  "hash",
+                  "timestamp",
+                  "finality"
+                ],
+                "additionalProperties": false
+              },
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "confirmed",
+                        "contradicted",
+                        "unresolved",
+                        "unsupported"
+                      ]
+                    },
+                    "method": {
+                      "type": "string"
+                    },
+                    "observed": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidenceIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "index",
+                    "type",
+                    "verdict",
+                    "method",
+                    "observed",
+                    "evidenceIds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "block",
+              "claims"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestId",
+          "serviceId",
+          "serviceVersion",
+          "status",
+          "createdAt",
+          "observedAt",
+          "evidence",
+          "coverage",
+          "warnings",
+          "methodology",
+          "limitations",
+          "usage",
+          "resultDigest",
+          "normalizedInput",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "limits": {
+        "maxItems": 8,
+        "maxRpcResponseBytes": 2097152
+      },
+      "example": {
+        "chainId": 8453,
+        "block": 40000000,
+        "claims": [
+          {
+            "type": "contract-exists",
+            "address": "0x4200000000000000000000000000000000000006",
+            "expected": true
+          }
+        ]
+      },
+      "outputExample": {
+        "requestId": "9bff3ada-12a6-47fe-8023-9632c81bdf34",
+        "serviceId": "onchain-claims",
+        "serviceVersion": "1.0.0",
+        "status": "ok",
+        "createdAt": "2026-11-28T21:14:17.995Z",
+        "observedAt": "2026-11-28T21:14:18.399Z",
+        "evidence": [
+          {
+            "id": "13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getCode",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": "0x4200000000000000000000000000000000000006",
+            "txHash": null,
+            "value": {
+              "codeExists": true,
+              "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c"
+            },
+            "retrievedAt": "2026-11-28T21:14:18.306Z"
+          }
+        ],
+        "coverage": {
+          "scope": "Evaluate up to eight contract-existence, native-balance or transaction-success assertions at a shared reference block.",
+          "asOf": "State defaults to the provider finalized head. A numbered block records canonical-at-read status."
+        },
+        "warnings": [],
+        "methodology": "base-rpc/1.0.0",
+        "limitations": [
+          "Judgments cover only the specified fields and reference block. Missing or inconsistent observations produce unresolved judgments."
+        ],
+        "usage": {
+          "rpcCalls": 4
+        },
+        "resultDigest": "f3efcfdd82bf38201dd22f2ac25a91c83e6c1018f280040d0868176b48a353f5",
+        "normalizedInput": {
+          "chainId": 8453,
+          "claims": [
+            {
+              "type": "contract-exists",
+              "address": "0x4200000000000000000000000000000000000006",
+              "expected": true
+            }
+          ],
+          "block": 40000000
+        },
+        "result": {
+          "block": {
+            "number": 40000000,
+            "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "timestamp": "2025-12-26T22:49:07.000Z",
+            "finality": "canonical-at-read"
+          },
+          "claims": [
+            {
+              "index": 0,
+              "type": "contract-exists",
+              "verdict": "confirmed",
+              "method": "Compare nonempty runtime code at the canonical block hash.",
+              "observed": true,
+              "evidenceIds": [
+                "13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "batch",
+      "title": "Batch contract snapshots",
+      "description": "Collect basic code observations for up to eight addresses at one block, preserving input order and reusing duplicate reads.",
+      "path": "/v1/intelligence/batch",
+      "method": "POST",
+      "availability": "preview",
+      "version": "1.0.0",
+      "currency": "USDC",
+      "priceAtomic": "750000",
+      "assetDecimals": 6,
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "chainId": {
+            "anyOf": [
+              {
+                "type": "number",
+                "const": 8453
+              },
+              {
+                "type": "number",
+                "const": 84532
+              }
+            ]
+          },
+          "addresses": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$"
+            }
+          },
+          "block": {
+            "default": "finalized",
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "safe",
+                  "finalized"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            ]
+          }
+        },
+        "required": [
+          "chainId",
+          "addresses"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "serviceId": {
+            "type": "string",
+            "const": "batch"
+          },
+          "serviceVersion": {
+            "type": "string",
+            "const": "1.0.0"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sourceId": {
+                  "type": "string",
+                  "const": "operator-base-rpc"
+                },
+                "chainId": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "const": 8453
+                    },
+                    {
+                      "type": "number",
+                      "const": 84532
+                    }
+                  ]
+                },
+                "method": {
+                  "type": "string"
+                },
+                "blockNumber": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "blockHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "finality": {
+                  "type": "string"
+                },
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "txHash": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "retrievedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": [
+                "id",
+                "sourceId",
+                "chainId",
+                "method",
+                "blockNumber",
+                "blockHash",
+                "finality",
+                "address",
+                "txHash",
+                "value",
+                "retrievedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "asOf": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "scope",
+              "asOf"
+            ],
+            "additionalProperties": false
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "methodology": {
+            "type": "string",
+            "const": "base-rpc/1.0.0"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "rpcCalls": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "rpcCalls"
+            ],
+            "additionalProperties": false
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "normalizedInput": {
+            "type": "object",
+            "properties": {
+              "chainId": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 8453
+                  },
+                  {
+                    "type": "number",
+                    "const": 84532
+                  }
+                ]
+              },
+              "addresses": {
+                "minItems": 1,
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^0x[0-9a-fA-F]{40}$"
+                }
+              },
+              "block": {
+                "default": "finalized",
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "safe",
+                      "finalized"
+                    ]
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                ]
+              }
+            },
+            "required": [
+              "chainId",
+              "addresses",
+              "block"
+            ],
+            "additionalProperties": false
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "block": {
+                "type": "object",
+                "properties": {
+                  "number": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "hash": {
+                    "type": "string",
+                    "pattern": "^0x[0-9a-fA-F]{64}$"
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "finality": {
+                    "type": "string",
+                    "enum": [
+                      "finalized",
+                      "safe",
+                      "canonical-at-read"
+                    ]
+                  }
+                },
+                "required": [
+                  "number",
+                  "hash",
+                  "timestamp",
+                  "finality"
+                ],
+                "additionalProperties": false
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "unavailable"
+                      ]
+                    },
+                    "observation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "address": {
+                              "type": "string",
+                              "pattern": "^0x[0-9a-fA-F]{40}$"
+                            },
+                            "block": {
+                              "type": "object",
+                              "properties": {
+                                "number": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                "hash": {
+                                  "type": "string",
+                                  "pattern": "^0x[0-9a-fA-F]{64}$"
+                                },
+                                "timestamp": {
+                                  "type": "string",
+                                  "format": "date-time",
+                                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                },
+                                "finality": {
+                                  "type": "string",
+                                  "enum": [
+                                    "finalized",
+                                    "safe",
+                                    "canonical-at-read"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "number",
+                                "hash",
+                                "timestamp",
+                                "finality"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "codeExists": {
+                              "type": "boolean"
+                            },
+                            "codeHash": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^0x[0-9a-fA-F]{64}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "fields": {
+                              "type": "object",
+                              "properties": {
+                                "symbol": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "maxLength": 48
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "decimals": {
+                                  "anyOf": [
+                                    {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 255
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "totalSupply": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^(0|[1-9][0-9]{0,77})$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "owner": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "implementationSlot": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                },
+                                "adminSlot": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "pattern": "^0x[0-9a-fA-F]{40}$"
+                                    },
+                                    {
+                                      "type": "null"
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "unavailableFields": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "heuristics": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "address",
+                            "block",
+                            "codeExists",
+                            "codeHash",
+                            "fields",
+                            "unavailableFields",
+                            "heuristics"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "error": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "status",
+                    "observation",
+                    "error"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "summary": {
+                "type": "object",
+                "properties": {
+                  "submitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "unique": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "succeeded": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "failed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "durationMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "submitted",
+                  "unique",
+                  "succeeded",
+                  "failed",
+                  "durationMs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "block",
+              "items",
+              "summary"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "requestId",
+          "serviceId",
+          "serviceVersion",
+          "status",
+          "createdAt",
+          "observedAt",
+          "evidence",
+          "coverage",
+          "warnings",
+          "methodology",
+          "limitations",
+          "usage",
+          "resultDigest",
+          "normalizedInput",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "limits": {
+        "maxItems": 8,
+        "maxRpcResponseBytes": 2097152
+      },
+      "example": {
+        "chainId": 8453,
+        "block": 40000000,
+        "addresses": [
+          "0x4200000000000000000000000000000000000006"
+        ]
+      },
+      "outputExample": {
+        "requestId": "2b0d9669-9ff2-44e5-9610-c1c1c82ceaf9",
+        "serviceId": "batch",
+        "serviceVersion": "1.0.0",
+        "status": "ok",
+        "createdAt": "2026-11-28T21:14:18.402Z",
+        "observedAt": "2026-11-28T21:14:18.794Z",
+        "evidence": [
+          {
+            "id": "13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec",
+            "sourceId": "operator-base-rpc",
+            "chainId": 8453,
+            "method": "eth_getCode",
+            "blockNumber": 40000000,
+            "blockHash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "finality": "canonical-at-read",
+            "address": "0x4200000000000000000000000000000000000006",
+            "txHash": null,
+            "value": {
+              "codeExists": true,
+              "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c"
+            },
+            "retrievedAt": "2026-11-28T21:14:18.679Z"
+          }
+        ],
+        "coverage": {
+          "scope": "Collect basic code observations for up to eight addresses at one block, preserving input order and reusing duplicate reads.",
+          "asOf": "State defaults to the provider finalized head. A numbered block records canonical-at-read status."
+        },
+        "warnings": [],
+        "methodology": "base-rpc/1.0.0",
+        "limitations": [
+          "Basic snapshots cover code existence and hash. Coverage is per address at the common reference block."
+        ],
+        "usage": {
+          "rpcCalls": 4
+        },
+        "resultDigest": "3d568c0fea153e176bcd990fb50ca45abde99b8301d08ad7756910ee3dc619cc",
+        "normalizedInput": {
+          "chainId": 8453,
+          "addresses": [
+            "0x4200000000000000000000000000000000000006"
+          ],
+          "block": 40000000
+        },
+        "result": {
+          "block": {
+            "number": 40000000,
+            "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+            "timestamp": "2025-12-26T22:49:07.000Z",
+            "finality": "canonical-at-read"
+          },
+          "items": [
+            {
+              "address": "0x4200000000000000000000000000000000000006",
+              "status": "ok",
+              "observation": {
+                "address": "0x4200000000000000000000000000000000000006",
+                "block": {
+                  "number": 40000000,
+                  "hash": "0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84",
+                  "timestamp": "2025-12-26T22:49:07.000Z",
+                  "finality": "canonical-at-read"
+                },
+                "codeExists": true,
+                "codeHash": "0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c",
+                "fields": {},
+                "unavailableFields": [],
+                "heuristics": []
+              },
+              "error": null
+            }
+          ],
+          "summary": {
+            "submitted": 1,
+            "unique": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "durationMs": 277
+          }
+        }
+      }
+    }
+  ]
+}

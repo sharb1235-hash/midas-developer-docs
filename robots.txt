@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://sharb1235-hash.github.io/midas-developer-docs/sitemap.xml

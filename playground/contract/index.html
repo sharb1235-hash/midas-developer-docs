@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Evidence playground · MIDAS</title><meta name="description" content="Read complete historical Base Mainnet requests and evidence receipts."><meta property="og:type" content="website"><meta property="og:title" content="Evidence playground · MIDAS"><meta property="og:description" content="Read complete historical Base Mainnet requests and evidence receipts."><meta property="og:url" content="https://sharb1235-hash.github.io/midas-developer-docs/playground/contract/"><link rel="canonical" href="https://sharb1235-hash.github.io/midas-developer-docs/playground/contract/"><link rel="icon" href="/midas-developer-docs/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/midas-developer-docs/assets/site.css"><script defer src="/midas-developer-docs/assets/site.js"></script></head><body><a class="skip" href="#content">Skip to content</a><header class="site-header"><div class="wrap masthead"><a class="brand" href="/midas-developer-docs/" aria-label="MIDAS home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>MIDAS</span></a><nav aria-label="Main navigation"><a href="/midas-developer-docs/services/">Services</a><a href="/midas-developer-docs/docs/">Docs</a><a href="/midas-developer-docs/playground/" aria-current="page">Playground</a><a href="/midas-developer-docs/pricing/">Pricing</a></nav><a class="header-cta" href="/midas-developer-docs/docs/#quickstart">Quickstart</a></div></header><aside class="preview-ribbon"><div class="wrap">Historical documentation preview</div></aside><main id="content" tabindex="-1"><div class="wrap page"><header class="page-intro"><p class="eyebrow">HISTORICAL BASE MAINNET DATA</p><h1>Evidence playground</h1><p class="lede">Inspect recorded Base Mainnet requests and complete responses. Each example is free to read and uses data captured earlier.</p></header><nav class="sample-nav" aria-label="Historical examples"><a href="/midas-developer-docs/playground/contract/" aria-current="page">Contract snapshot</a><a href="/midas-developer-docs/playground/contract-diff/">Contract change report</a><a href="/midas-developer-docs/playground/transaction/">Transaction evidence</a><a href="/midas-developer-docs/playground/onchain-claims/">Onchain claim verification</a><a href="/midas-developer-docs/playground/batch/">Batch contract snapshots</a></nav><div class="sample-heading"><div><h2>Contract snapshot</h2><p>Observe bytecode at a pinned block. Standard depth also reads bounded token metadata, ownership and EIP-1967 slots.</p></div><p class="pill">Historical sample</p></div><dl class="sample-details"><div><dt>Captured</dt><dd><time datetime="2026-11-28T21:14:16.781Z">2026-11-28T21:14:16.781Z</time></dd></div><div><dt>Source</dt><dd>Base Mainnet public RPC</dd></div><div><dt>Chain ID</dt><dd>8453</dd></div></dl><p class="reference-link"><a href="https://basescan.org/block/40000000">Inspect the record on BaseScan</a> · <a href="/midas-developer-docs/docs/#evidence">Interpret this evidence</a></p><div class="sample-columns"><div class="code-panel"><div class="code-head"><span>Request JSON</span><button type="button" data-copy="example-request" aria-label="Copy request json" hidden>Copy</button><span class="copy-feedback" data-copy-feedback="example-request" role="status" aria-atomic="true"></span></div><pre tabindex="0" aria-label="Request JSON"><code id="example-request">{
+  &quot;chainId&quot;: 8453,
+  &quot;address&quot;: &quot;0x4200000000000000000000000000000000000006&quot;,
+  &quot;block&quot;: 40000000,
+  &quot;depth&quot;: &quot;basic&quot;
+}</code></pre></div><div class="code-panel"><div class="code-head"><span>Response JSON</span><button type="button" data-copy="example-response" aria-label="Copy response json" hidden>Copy</button><span class="copy-feedback" data-copy-feedback="example-response" role="status" aria-atomic="true"></span></div><pre tabindex="0" aria-label="Response JSON"><code id="example-response">{
+  &quot;requestId&quot;: &quot;0f4f1d38-b1ed-4dff-8d16-2b4da324d7fe&quot;,
+  &quot;serviceId&quot;: &quot;contract&quot;,
+  &quot;serviceVersion&quot;: &quot;1.0.0&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;createdAt&quot;: &quot;2026-11-28T21:14:16.211Z&quot;,
+  &quot;observedAt&quot;: &quot;2026-11-28T21:14:16.781Z&quot;,
+  &quot;evidence&quot;: [
+    {
+      &quot;id&quot;: &quot;13f204e76469f38ee3599ed47fcb35d06954f4af4f05eddec17cf05036d871ec&quot;,
+      &quot;sourceId&quot;: &quot;operator-base-rpc&quot;,
+      &quot;chainId&quot;: 8453,
+      &quot;method&quot;: &quot;eth_getCode&quot;,
+      &quot;blockNumber&quot;: 40000000,
+      &quot;blockHash&quot;: &quot;0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84&quot;,
+      &quot;finality&quot;: &quot;canonical-at-read&quot;,
+      &quot;address&quot;: &quot;0x4200000000000000000000000000000000000006&quot;,
+      &quot;txHash&quot;: null,
+      &quot;value&quot;: {
+        &quot;codeExists&quot;: true,
+        &quot;codeHash&quot;: &quot;0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c&quot;
+      },
+      &quot;retrievedAt&quot;: &quot;2026-11-28T21:14:16.677Z&quot;
+    }
+  ],
+  &quot;coverage&quot;: {
+    &quot;scope&quot;: &quot;Observe bytecode at a pinned block. Standard depth also reads bounded token metadata, ownership and EIP-1967 slots.&quot;,
+    &quot;asOf&quot;: &quot;State defaults to the provider finalized head. A numbered block records canonical-at-read status.&quot;
+  },
+  &quot;warnings&quot;: [],
+  &quot;methodology&quot;: &quot;base-rpc/1.0.0&quot;,
+  &quot;limitations&quot;: [
+    &quot;Code and public ABI values describe the selected block. Slot contents and metadata do not establish behavior, identity or security.&quot;
+  ],
+  &quot;usage&quot;: {
+    &quot;rpcCalls&quot;: 4
+  },
+  &quot;resultDigest&quot;: &quot;9b2b141ba3a186a9df4b944ccb3af5ebdf6ab4ea38e0c1ec7007a28e6cd04b0a&quot;,
+  &quot;normalizedInput&quot;: {
+    &quot;chainId&quot;: 8453,
+    &quot;address&quot;: &quot;0x4200000000000000000000000000000000000006&quot;,
+    &quot;block&quot;: 40000000,
+    &quot;depth&quot;: &quot;basic&quot;
+  },
+  &quot;result&quot;: {
+    &quot;address&quot;: &quot;0x4200000000000000000000000000000000000006&quot;,
+    &quot;block&quot;: {
+      &quot;number&quot;: 40000000,
+      &quot;hash&quot;: &quot;0x205b652330d0eaa098274b026a9b142f62d55eab388ac54a1a79a35e7e887c84&quot;,
+      &quot;timestamp&quot;: &quot;2025-12-26T22:49:07.000Z&quot;,
+      &quot;finality&quot;: &quot;canonical-at-read&quot;
+    },
+    &quot;codeExists&quot;: true,
+    &quot;codeHash&quot;: &quot;0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c&quot;,
+    &quot;fields&quot;: {},
+    &quot;unavailableFields&quot;: [],
+    &quot;heuristics&quot;: []
+  }
+}</code></pre></div></div></div></main><footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/midas-developer-docs/" aria-label="MIDAS home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>MIDAS</span></a><nav aria-label="Site policies"><a href="/midas-developer-docs/terms/">Terms</a><a href="/midas-developer-docs/privacy/">Privacy</a><a href="/midas-developer-docs/support/">Support</a></nav><span>Read-only evidence for Base</span></div></footer></body></html>
