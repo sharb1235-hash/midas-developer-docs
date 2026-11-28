@@ -1,0 +1,19 @@
+{
+  "name": "midas-developer-examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "scripts": {
+    "discover": "tsx examples/buyer.ts discover"
+  },
+  "dependencies": {
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "tsx": "4.23.15",
+    "viem": "2.58.8",
+    "zod": "4.6.7"
+  }
+}

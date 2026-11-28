@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "midas": {
+      "type": "http",
+      "url": "https://midas-api-staging.up.railway.app/mcp"
+    }
+  }
+}
