@@ -1,4 +1,4 @@
-"""Read the MIDAS staging catalog or inspect its archived evidence examples."""
+"""Read the BlockVellum staging catalog or inspect its archived evidence examples."""
 
 import argparse
 import json
@@ -20,7 +20,7 @@ def read_json(path):
     request = Request(ORIGIN + path, headers={"Accept": "application/json"})
     with build_opener(NoRedirect()).open(request, timeout=10) as response:
         if response.headers.get_content_type() != "application/json":
-            raise ValueError("Expected JSON from MIDAS")
+            raise ValueError("Expected JSON from BlockVellum")
         raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             raise ValueError("Response exceeded 2 MiB")
@@ -39,10 +39,10 @@ def main():
             payload = [{field: item[field] for field in fields} for item in payload["services"]]
         print(json.dumps(payload, indent=2))
     except HTTPError as error:
-        print(f"MIDAS returned HTTP {error.code}", file=sys.stderr)
+        print(f"BlockVellum returned HTTP {error.code}", file=sys.stderr)
         return 1
     except (KeyError, TypeError, ValueError, URLError, socket.timeout, OSError):
-        print("MIDAS response unavailable or invalid", file=sys.stderr)
+        print("BlockVellum response unavailable or invalid", file=sys.stderr)
         return 1
     return 0
 

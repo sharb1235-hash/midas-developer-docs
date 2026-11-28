@@ -1,0 +1,11 @@
+{
+  "name": "blockvellum-guard",
+  "version": "1.0.0",
+  "description": "Verify BlockVellum evidence and assert pinned Base deployment expectations",
+  "type": "module",
+  "bin": {"blockvellum-guard": "./cli.mjs"},
+  "files": ["cli.mjs", "README.md", "LICENSE"],
+  "license": "MIT",
+  "engines": {"node": ">=24"},
+  "repository": {"type":"git","url":"https://github.com/sharb1235-hash/midas-developer-docs.git","directory":"guard"}
+}

@@ -1,0 +1,26 @@
+name: Verify published BlockVellum Guard
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Base WETH at the recorded block
+        id: guard
+        uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.0.0
+        env:
+          BLOCKVELLUM_ORIGIN: https://midas-api-staging.up.railway.app
+        with:
+          address: '0x4200000000000000000000000000000000000006'
+          block: '40000000'
+          code: '0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c'
+      - name: Check the evidence digest output
+        shell: bash
+        env:
+          OBSERVATION_DIGEST: ${{ steps.guard.outputs.digest }}
+        run: |
+          [[ "$OBSERVATION_DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          echo "Verified a pinned Base observation with the published action."

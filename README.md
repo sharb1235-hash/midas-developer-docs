@@ -1,49 +1,52 @@
-# MIDAS developer quickstart
+# BlockVellum
 
-Explore five Base evidence services, inspect their input and output schemas, and retrieve historical examples. Discovery is public and requires no wallet or API key. The live staging preview is scheduled to close on **December 12, 2026 at 23:59 UTC**. The GitHub Pages site hosts the static documentation and playground. [Browse the developer site](https://sharb1235-hash.github.io/midas-developer-docs/)
+**Every claim. Backed by evidence.** BlockVellum helps developers and agents inspect Base contracts, compare pinned observations and track supported changes. This repository contains public developer clients, historical documentation, original research and BlockVellum Guard. [Hosted product](https://midas-api-staging.up.railway.app/) · [Developer documentation](https://sharb1235-hash.github.io/midas-developer-docs/docs/) · [Current status](https://midas-api-staging.up.railway.app/v1/status)
 
-## Live staging endpoints
+## Start with a recorded observation
 
-| Endpoint | What you can do |
+The Pages playground provides five genuine Base Mainnet examples with requests, limits, provenance and downloadable schemas. The hosted service provides interactive evidence, REST and MCP. The working preview uses Railway and is scheduled through December 12, 2026 at 23:59 UTC. Check the live status and catalog for the release and current commercial availability. [Historical playground](https://sharb1235-hash.github.io/midas-developer-docs/playground/) · [Service catalog](https://midas-api-staging.up.railway.app/v1/catalog) · [OpenAPI](https://midas-api-staging.up.railway.app/openapi.json)
+
+The Campaign II tools share the following public entry points.
+
+| Tool | Workflow |
 | --- | --- |
-| [Documentation](https://midas-api-staging.up.railway.app/docs) | Browse the quickstart and request examples. |
-| [Catalog](https://midas-api-staging.up.railway.app/v1/catalog) | Look up service IDs, paths, schemas, network, prices and availability. |
-| [Status](https://midas-api-staging.up.railway.app/v1/status) | Check the current mode, chain ID, payment and billing switches. |
-| [Historical examples](https://midas-api-staging.up.railway.app/v1/examples) | Inspect recorded requests, results and provenance. |
-| [OpenAPI](https://midas-api-staging.up.railway.app/openapi.json) | Read the machine-readable REST specification. |
-| [Streamable HTTP MCP](https://midas-api-staging.up.railway.app/mcp) | Send MCP protocol requests over HTTP POST. |
+| [Explorer](https://midas-api-staging.up.railway.app/explorer) | Inspect a Base address at a supported block and read the evidence for each recorded field. |
+| [Diff](https://midas-api-staging.up.railway.app/diff) | Compare two observations, including known changes and fields outside the acquisition scope. |
+| [Evidence reports](https://midas-api-staging.up.railway.app/reports) | Read archived reports, download JSON and verify a report's digest. |
+| [Contract Atlas](https://midas-api-staging.up.railway.app/atlas) | Review documented Base addresses, issuer references and pinned observations. |
+| [Watch](https://midas-api-staging.up.railway.app/watch) | Open a private account, inspect your watchlist and read the change inbox. Eligibility and checkout depend on the current environment. |
 
-The catalog covers contract snapshots, contract comparisons, transaction receipts, onchain claim checks and batch snapshots. `priceAtomic` is expressed in millionths of one USDC. For example, `150000` represents 0.15 USDC. **Both testnet and live payments are disabled in this preview.** A service with `availability: "preview"` supports discovery and archived examples. Historical examples carry their original block references.
+## Run Guard
 
-## Discover with Python
+Use Node.js 24. Guard reads evidence and verifies expectations without a wallet. Set the origin explicitly when using staging.
 
-Clone this repository, then run any of these commands from its root with Python 3. The example uses the standard library.
+```sh
+export BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app
+node guard/cli.mjs inspect 0x4200000000000000000000000000000000000006 40000000 > observation.json
+node guard/cli.mjs verify observation.json
+node guard/cli.mjs assert observation.json --code 0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c
+```
+
+In PowerShell, set `$env:BLOCKVELLUM_ORIGIN = 'https://midas-api-staging.up.railway.app'`. Guard includes a GitHub Action for checking a deployment against an explicit expected code hash or implementation. [Guard commands and workflow](guard/) · [MIT license for Guard](guard/LICENSE)
+
+## Use the developer clients
+
+The standard-library Python client reads discovery information. The Node.js client uses the checked-in dependency lock. Both `discover` commands are read-only and require no credential.
 
 ```sh
 python examples/discover.py catalog
-python examples/discover.py examples
-python examples/discover.py openapi
-```
-
-The first command prints each service's ID, REST path, HTTP method, network, atomic price and availability. In the examples response, match a service ID to its recorded request, response and provenance. [Python source](examples/discover.py)
-
-## Discover with TypeScript
-
-Use Node.js 24.15 or later in the 24.x series. Install the pinned dependencies and run the read-only catalog command.
-
-```sh
 npm ci --ignore-scripts
 npm run discover
 ```
 
-The command prints one JSON object per service. The client also contains a Base Sepolia x402 buyer and a recovery journal for an enabled test environment. In this staging preview, use the `discover` command. It reads the catalog without loading a wallet, signing a payment or writing an order. [CLI example](examples/buyer.ts) · [TypeScript client](examples/midas-client.ts)
+The TypeScript buyer also implements quotes and recovery for a configured Base Sepolia test environment. Store account credentials and recovery material privately. [Python](examples/discover.py) · [TypeScript](examples/midas-client.ts) · [Buyer example](examples/buyer.ts)
 
-## Connect an MCP client
+The MIT license covers the code in `examples/` and BlockVellum's original `inputSchema` and `outputSchema` definitions in `catalog.json`. Evidence records identify their public sources. [Client and schema license](examples/LICENSE)
 
-In a client that supports Streamable HTTP, add a server named `midas` with URL `https://midas-api-staging.up.railway.app/mcp` and HTTP transport. Clients that accept an `mcpServers` configuration can use the supplied JSON. [MCP client configuration](examples/mcp.json)
+## Connect over MCP
 
-1. Connect and list tools.
-2. Call `get_catalog` with `{}` to discover services and their availability.
-3. Call `get_example` with `{"serviceId":"contract"}` to retrieve a historical contract snapshot.
+Configure Streamable HTTP on the staging MCP endpoint. Call `get_catalog` to list the five services and `get_example` with `{"serviceId":"contract"}` to read a historical observation. The five `prepare_*` tools return request descriptions that a caller can inspect before deciding whether to submit a separate REST request. [Client configuration](examples/mcp.json) · [Staging MCP](https://midas-api-staging.up.railway.app/mcp)
 
-The five `prepare_*` tools construct corresponding REST request descriptions for inspection. Calling a preparation tool does not submit the request or authorize a payment.
+## Reproduce the research
+
+Our initial comparison spans two pinned Base blocks and 25 documented contracts. It includes field-specific provenance and addresses for independent inspection. [Two-block transparency report](research/two-block-review.md) · [Selected observations](research/base-observations.json)

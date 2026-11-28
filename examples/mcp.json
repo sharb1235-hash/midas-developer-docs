@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "midas": {
+    "blockvellum": {
       "type": "http",
       "url": "https://midas-api-staging.up.railway.app/mcp"
     }
