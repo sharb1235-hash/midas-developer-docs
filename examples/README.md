@@ -1,12 +1,12 @@
 # BlockVellum developer examples
 
-Set `BLOCKVELLUM_ORIGIN` to the verified HTTPS origin you intend to use. Supply the origin without a path, port, credentials or trailing slash so the same value works with shell commands and the MCP template. The examples contain no default host. Railway staging is one verified example. The service status and catalog show the active environment and available routes. [Developer guide](https://sharb1235-hash.github.io/midas-developer-docs/docs/)
+Set `BLOCKVELLUM_ORIGIN` to the verified HTTPS origin you intend to use. Supply the origin without a path, port, credentials or trailing slash so the same value works with shell commands and the MCP template. Use the interim Railway production origin below for read-only Base Mainnet discovery. The service status and catalog show current availability. [Developer guide](https://sharb1235-hash.github.io/midas-developer-docs/docs/)
 
 ```sh
-export BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app
+export BLOCKVELLUM_ORIGIN=https://midas-api-production-ceb02428.up.railway.app
 ```
 
-In PowerShell, use `$env:BLOCKVELLUM_ORIGIN = 'https://midas-api-staging.up.railway.app'`.
+In PowerShell, use `$env:BLOCKVELLUM_ORIGIN = 'https://midas-api-production-ceb02428.up.railway.app'`.
 
 ## Discover and inspect
 
@@ -38,6 +38,14 @@ Merge the entry in [`mcp.json`](mcp.json) into Claude Code's project MCP configu
 ## Buy one Base Sepolia test snapshot
 
 `buy` requires a staging service that reports enabled Base Sepolia test payments. Use a dedicated, funded Base Sepolia test wallet and obtain permission for the specific test. The buyer checks the catalog, the exact resource URL, the x402 v2 exact scheme, Circle's canonical test USDC, the approved recipient, the atomic quote and the receipt. It can authorize one request per private state directory. [Coinbase x402 buyer guide](https://docs.cdp.coinbase.com/x402/buyer/quickstart) · [Circle contract addresses](https://developers.circle.com/stablecoins/usdc-contract-addresses)
+
+Use the staging HTTPS origin for this rehearsal. Set `BLOCKVELLUM_ORIGIN` again before running any commands in this section, and verify that `/v1/status` reports chain ID `84532` and payments enabled before quoting. The staging deployment currently reports `mode: preview` and payments disabled. Its authorized window runs through December 12, 2026 at 23:59 UTC.
+
+```sh
+export BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app
+```
+
+In PowerShell, use `$env:BLOCKVELLUM_ORIGIN = 'https://midas-api-staging.up.railway.app'`.
 
 On an authorized test deployment, you can check for a 402 quote without signing or printing the private recovery credential.
 

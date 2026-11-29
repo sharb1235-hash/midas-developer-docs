@@ -18,7 +18,7 @@ The agent command returns PASS at Base block 40,000,000. The [worked example](ex
 ## Observe a contract
 
 ```sh
-export BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app
+export BLOCKVELLUM_ORIGIN=https://midas-api-production-ceb02428.up.railway.app
 node guard/cli.mjs inspect 0x4200000000000000000000000000000000000006 40000000 > observation.json
 node guard/cli.mjs verify observation.json
 node guard/cli.mjs assert observation.json --code 0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c
@@ -26,7 +26,7 @@ node guard/cli.mjs diff 0x4200000000000000000000000000000000000006 39999999 4000
 node guard/cli.mjs report sample-contract
 ```
 
-Hosted reads require an explicit `BLOCKVELLUM_ORIGIN`. The Railway URL in this example is the interim service used for staging and production-readiness tests. Select the origin you trust explicitly when using any Guard release. Offline and developer-RPC modes work independently. Archived coverage depends on the address and block. A current check requires a fresh finalized report. If the service cannot establish the requested evidence, Guard returns UNKNOWN. Guard sends no payment. For private dependencies, downloaded reports support offline checks.
+Hosted reads require an explicit `BLOCKVELLUM_ORIGIN`. The Railway URL in this example is the interim production service for Base Mainnet. Select the origin you trust explicitly when using any Guard release. Offline and developer-RPC modes work independently. Archived coverage depends on the address and block. A current check requires a fresh finalized report. If the service cannot establish the requested evidence, Guard returns UNKNOWN. Guard sends no payment. For private dependencies, downloaded reports support offline checks.
 
 To use your own authorized Base RPC provider, place its HTTPS endpoint in `BLOCKVELLUM_RPC_URL` and opt in with `--direct-rpc`. A current check requests `finalized`, reads identified fields at its canonical block hash, and checks the header again. The direct reader has a 45-second total deadline, seven-second RPC timeouts, a 96-call cap per command and a 128 KiB runtime-bytecode limit. Provider usage may incur charges under your agreement. RPC credentials belong in your CI secret store. Ordinary clients can use a local package archive produced by `npm pack ./guard`.
 
