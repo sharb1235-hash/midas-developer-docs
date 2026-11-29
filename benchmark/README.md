@@ -13,7 +13,7 @@ The script reads the bundled [`cases.json`](cases.json), checks both block ident
 | Development historical observations | 2 | 4/4 | 4/4 |
 | Held-out historical observations | 5 | 13/13 | 7/7 |
 
-The held-out labels cover different archived addresses. They come from the same Atlas acquisition. Some implementation slots changed while the proxy bytecode remained identical. A `null` slot represents an observed zero. An omitted field represents an observation gap. The original Atlas records include independent header corroboration where recorded. The slot values in this benchmark are retained RPC observations.
+The held-out labels cover different archived addresses. They come from the same Atlas acquisition. Some implementation slots changed while the proxy bytecode remained identical. A `null` slot represents an observed zero. An omitted field represents an observation gap. The primary bytecode and slot source was Base's RPC. Blockscout links provide block-explorer references, and dRPC corroboration covers the listed header fields. The slot values in this benchmark are retained primary RPC observations. [Base node endpoints](https://docs.base.org/get-started/connect-to-base)
 
 The expected labels cover retained bytecode, implementation and administrator slots and unknown ownership. The historical pairs leave intermediate changes, events, reorganizations, alternate proxy patterns, source identity and security conclusions unresolved. Coverage and timing claims apply to this regression dataset. Live detection and competitor performance were outside the run.
 
