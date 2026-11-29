@@ -1,0 +1,14 @@
+{
+  "name": "blockvellum-proof",
+  "version": "0.1.0",
+  "description": "Experimental offline EVM account and storage proof verification under a supplied state root",
+  "private": true,
+  "type": "module",
+  "bin": { "blockvellum-proof": "./cli.mjs" },
+  "exports": { ".": "./verify.mjs", "./continuity": "./continuity.mjs" },
+  "files": ["cli.mjs", "verify.mjs", "continuity.mjs", "fixtures/base-bridge-proof.json", "README.md", "LICENSE"],
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "dependencies": { "viem": "2.58.8", "zod": "4.6.7" },
+  "repository": { "type": "git", "url": "https://github.com/sharb1235-hash/midas-developer-docs.git", "directory": "proof" }
+}
