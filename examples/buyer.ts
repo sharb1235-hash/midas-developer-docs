@@ -1,12 +1,12 @@
 import { privateKeyToAccount } from 'viem/accounts';
-import { makeBuyer } from './midas-client.js';
+import { exampleEnv, makeBuyer } from './midas-client.js';
 
-const client = makeBuyer();
 const [command = 'discover', directory, ...extra] = process.argv.slice(2);
 try {
   if (extra.length || (command === 'discover' && directory) || (command !== 'discover' && !directory)) {
     throw new Error('Usage: buyer.ts [discover | buy PRIVATE_DIRECTORY | recover PRIVATE_DIRECTORY]');
   }
+  const client = makeBuyer(exampleEnv('ORIGIN'));
   if (command === 'discover') {
     for (const {
       id,
@@ -24,10 +24,11 @@ try {
       command === 'recover'
         ? await client.recover(directory)
         : await (async () => {
-            const key = process.env.MIDAS_TEST_BUYER_KEY;
+            const key = exampleEnv('TEST_BUYER_KEY');
+            delete process.env.BLOCKVELLUM_TEST_BUYER_KEY;
             delete process.env.MIDAS_TEST_BUYER_KEY;
-            const approvedPayTo = process.env.MIDAS_TEST_APPROVED_PAY_TO;
-            const maxAtomic = process.env.MIDAS_TEST_MAX_ATOMIC;
+            const approvedPayTo = exampleEnv('TEST_APPROVED_PAY_TO');
+            const maxAtomic = exampleEnv('TEST_MAX_ATOMIC');
             if (!key?.startsWith('0x') || !/^0x[0-9a-f]{64}$/i.test(key) || !approvedPayTo || !maxAtomic) {
               throw new Error(
                 'Configure the dedicated test buyer key, approved recipient and integer atomic budget',
@@ -53,7 +54,7 @@ try {
 } catch {
   // Error bodies, SDK internals, and journal parsing exceptions may contain private values.
   console.error(
-    'MIDAS request stopped. Check the command, private state directory, and live catalog. If order.json exists, recover that order.',
+    'BlockVellum request stopped. Check BLOCKVELLUM_ORIGIN, the command, and the private state directory. If order.json exists, recover against its original origin.',
   );
   process.exitCode = 1;
 }

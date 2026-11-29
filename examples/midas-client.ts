@@ -13,16 +13,19 @@ import { ExactEvmScheme } from '@x402/evm/exact/client';
 import { isAddress, zeroAddress } from 'viem';
 import { z } from 'zod';
 
-export const STAGING_ORIGIN = 'https://midas-api-staging.up.railway.app';
 const network = 'eip155:84532';
 const usdc = '0x036cbd53842c5426634e7929541ec2318f3dcf7e';
 const contractPath = '/v1/intelligence/contract';
-const contractUrl = STAGING_ORIGIN + contractPath;
 const atomic = z.string().regex(/^[1-9][0-9]{0,6}$/);
 const address = z.string().refine((value) => isAddress(value) && value.toLowerCase() !== zeroAddress);
 const uuid = z.uuidv4();
 const recovery = z.object({ orderId: uuid, recoveryToken: z.string().regex(/^[a-zA-Z0-9_-]{43}$/) });
-const journalSchema = recovery.extend({ origin: z.literal(STAGING_ORIGIN), amount: atomic, payer: address });
+const journalSchema = recovery.extend({ origin: z.string(), amount: atomic, payer: address });
+const testStatus = z.object({
+  mode: z.literal('staging'),
+  chainId: z.literal(84532),
+  payments: z.literal(true),
+});
 const schemaDocument = z.record(z.string(), z.unknown());
 const catalogSchema = z.object({
   services: z
@@ -63,6 +66,31 @@ type Journal = z.infer<typeof journalSchema>;
 type Outcome =
   | { status: 'delivered'; receipt: SettleResponse; evidence: unknown }
   | { status: 'pending' | 'failed' | 'recovery_required'; httpStatus?: number };
+
+export function exampleEnv(name: string, env: NodeJS.ProcessEnv = process.env) {
+  const current = env[`BLOCKVELLUM_${name}`];
+  const legacy = env[`MIDAS_${name}`];
+  if (current !== undefined && legacy !== undefined && current !== legacy) {
+    throw new Error(`Set one value for BLOCKVELLUM_${name} and its MIDAS alias`);
+  }
+  return current ?? legacy;
+}
+
+export function parseExampleOrigin(input: string | undefined) {
+  if (!input || input !== input.trim() || !/^https:\/\/[a-z0-9.-]+\/?$/i.test(input)) {
+    throw new Error('Set BLOCKVELLUM_ORIGIN to the authorized HTTPS origin without a path or port');
+  }
+  const url = new URL(input);
+  const labels = url.hostname.split('.');
+  if (
+    labels.length < 2 ||
+    !/^[a-z]/.test(labels.at(-1)!) ||
+    labels.some((label) => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))
+  ) {
+    throw new Error('Set BLOCKVELLUM_ORIGIN to the authorized HTTPS hostname');
+  }
+  return url.origin;
+}
 
 async function boundedJson(response: Response): Promise<unknown> {
   const reader = response.body?.getReader();
@@ -153,9 +181,11 @@ async function storeDelivery(directory: string, journal: Journal, response: Resp
   return { status: 'delivered', receipt, evidence };
 }
 
-export function makeBuyer(fetcher: typeof fetch = fetch) {
+export function makeBuyer(inputOrigin: string | undefined, fetcher: typeof fetch = fetch) {
+  const origin = parseExampleOrigin(inputOrigin);
+  const contractUrl = origin + contractPath;
   const request = (path: string, options?: RequestInit) =>
-    fetcher(STAGING_ORIGIN + path, {
+    fetcher(origin + path, {
       ...options,
       redirect: 'error',
       signal: AbortSignal.timeout(30_000),
@@ -188,6 +218,14 @@ export function makeBuyer(fetcher: typeof fetch = fetch) {
       },
     );
     if (exists) throw new Error('An order is already recorded. Use recover with this state directory');
+    const status = await request('/v1/status');
+    if (!status.ok) {
+      await status.body?.cancel();
+      throw new Error(`Staging status HTTP ${status.status}`);
+    }
+    if (!testStatus.safeParse(await boundedJson(status)).success) {
+      throw new Error('This buyer requires an enabled Base Sepolia staging deployment');
+    }
     const service = (await discover()).find(
       (candidate) => candidate.id === 'contract' && candidate.path === contractPath,
     );
@@ -220,7 +258,7 @@ export function makeBuyer(fetcher: typeof fetch = fetch) {
     if (BigInt(offer.amount) > budget) throw new Error('Quoted price exceeds the explicit test budget');
     if (offer.amount !== service.priceAtomic || offer.extra.midasOrderId !== handle.orderId)
       throw new Error('Quote disagrees with the catalog or order reference');
-    const journal = { ...handle, origin: STAGING_ORIGIN, amount: offer.amount, payer } as const;
+    const journal = { ...handle, origin, amount: offer.amount, payer } as const;
     // Exclusive creation covers concurrent buyer processes using the same state directory.
     await writePrivate(journalPath, journal).catch((error) => {
       if (error.code === 'EEXIST')
@@ -249,6 +287,7 @@ export function makeBuyer(fetcher: typeof fetch = fetch) {
   }
   async function recover(stateDir: string): Promise<Outcome> {
     const journal = await loadJournal(await privatePath(stateDir, 'order.json'));
+    if (journal.origin !== origin) throw new Error('Use the original origin in the recovery journal');
     const result = await request('/v1/orders/' + journal.orderId, {
       headers: { Authorization: `Bearer ${journal.recoveryToken}` },
     });
