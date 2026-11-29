@@ -122,7 +122,7 @@ function anchored(view) {
   );
   check(
     typeof input.block === 'number'
-      ? input.block === block.number && block.finality === 'canonical-at-read'
+      ? input.block === block.number
       : ['safe', 'finalized'].includes(input.block) && input.block === block.finality,
     'Requested and returned block differ',
   );

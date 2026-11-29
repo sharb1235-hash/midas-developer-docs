@@ -53,13 +53,18 @@ export function decimalHeight(value) {
   check(typeof value === 'string' && heightPattern.test(value), 'Specify a decimal Base block');
   return value;
 }
-export async function lookup(command, target, blocks = [], signal) {
-  const raw = process.env.BLOCKVELLUM_ORIGIN ?? 'https://api.midasproof.com';
+export function hostedOrigin() {
+  const raw = process.env.BLOCKVELLUM_ORIGIN;
+  const message = 'Set BLOCKVELLUM_ORIGIN to an explicit HTTPS API origin';
+  check(typeof raw === 'string' && URL.canParse(raw), message);
   const origin = new URL(raw);
   check(
     origin.origin === raw && origin.protocol === 'https:' && !origin.username && !origin.password,
-    'Expected an HTTPS API origin',
+    message,
   );
+  return origin.origin;
+}
+export async function lookup(command, target, blocks = [], signal) {
   let path;
   if (command === 'report') {
     check(typeof target === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(target), 'Invalid report ID');
@@ -81,8 +86,9 @@ export async function lookup(command, target, blocks = [], signal) {
       path = '/v1/diff/' + target + '?from=' + blocks[0] + '&to=' + blocks[1];
     }
   }
+  const origin = hostedOrigin();
   const timeout = AbortSignal.timeout(15000);
-  const response = await fetch(origin.origin + path, {
+  const response = await fetch(origin + path, {
     redirect: 'error',
     signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
     headers: { accept: 'application/json' },

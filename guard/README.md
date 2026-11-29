@@ -7,7 +7,7 @@ Guard checks a reviewed blockchain dependency manifest against specific observat
 Clone the public release and run the baseline against an included real Base observation. Node 24 is the only runtime dependency.
 
 ```sh
-git clone --branch guard-v1.1.0 --depth 1 https://github.com/sharb1235-hash/midas-developer-docs.git
+git clone --branch guard-v1.1.1 --depth 1 https://github.com/sharb1235-hash/midas-developer-docs.git
 cd midas-developer-docs
 node guard/cli.mjs lock validate guard/examples/blockvellum.lock.json
 node guard/examples/agent-check.mjs
@@ -26,7 +26,7 @@ node guard/cli.mjs diff 0x4200000000000000000000000000000000000006 39999999 4000
 node guard/cli.mjs report sample-contract
 ```
 
-A hosted check reads an Explorer observation from the configured HTTPS origin. Archived coverage depends on the address and block. A current check requires a fresh finalized report. If the service cannot establish the requested evidence, Guard returns UNKNOWN. Guard sends no payment. For private dependencies, downloaded reports support offline checks.
+Hosted reads require an explicit `BLOCKVELLUM_ORIGIN`. The Railway URL in this example is the interim service used for staging and production-readiness tests. Select the origin you trust explicitly when using any Guard release. Offline and developer-RPC modes work independently. Archived coverage depends on the address and block. A current check requires a fresh finalized report. If the service cannot establish the requested evidence, Guard returns UNKNOWN. Guard sends no payment. For private dependencies, downloaded reports support offline checks.
 
 To use your own authorized Base RPC provider, place its HTTPS endpoint in `BLOCKVELLUM_RPC_URL` and opt in with `--direct-rpc`. A current check requests `finalized`, reads identified fields at its canonical block hash, and checks the header again. The direct reader has a 45-second total deadline, seven-second RPC timeouts, a 96-call cap per command and a 128 KiB runtime-bytecode limit. Provider usage may incur charges under your agreement. RPC credentials belong in your CI secret store. Ordinary clients can use a local package archive produced by `npm pack ./guard`.
 
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.0
+      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.1
         with:
           lockfile: guard/examples/blockvellum.lock.json
           evidence: guard/examples/messenger-before.json

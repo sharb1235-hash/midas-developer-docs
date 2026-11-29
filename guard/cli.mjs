@@ -54,7 +54,7 @@ async function main() {
     return;
   }
   if (command === '--version') {
-    console.log('1.1.0');
+    console.log('1.1.1');
     return;
   }
   if (['inspect', 'diff', 'report'].includes(command)) {

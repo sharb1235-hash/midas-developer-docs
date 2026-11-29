@@ -12,7 +12,7 @@ jobs:
           persist-credentials: false
       - name: Verify the release Action against the originating observation
         id: baseline
-        uses: sharb1235-hash/midas-developer-docs@guard-v1.1.0
+        uses: sharb1235-hash/midas-developer-docs@guard-v1.1.1
         with:
           lockfile: guard/examples/blockvellum.lock.json
           evidence: guard/examples/messenger-before.json
@@ -29,3 +29,11 @@ jobs:
           node guard/cli.mjs lock check guard/examples/blockvellum.lock.json --evidence guard/examples/messenger-after.json --block 63581949 --as-of 2026-11-28T23:17:00Z > "$RUNNER_TEMP/observed.json" || code=$?
           test "$code" = 1
           jq -e '.status == "DRIFT" and .counts.DRIFT == 1 and .counts.PASS == 2' "$RUNNER_TEMP/observed.json"
+      - name: Test a pinned hosted observation at the explicit interim origin
+        uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.1
+        env:
+          BLOCKVELLUM_ORIGIN: https://midas-api-staging.up.railway.app
+        with:
+          address: '0x4200000000000000000000000000000000000006'
+          block: '40000000'
+          code: '0x8a3a1f6a9f9dce633117adee5b458245835a8645a8c8726a26382a4622508b1c'

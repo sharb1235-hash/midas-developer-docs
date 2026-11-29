@@ -25,7 +25,7 @@ node guard/cli.mjs lock validate guard/examples/blockvellum.lock.json
 node guard/examples/agent-check.mjs
 ```
 
-The complete example shows the two historical checks, separate capture and approval, deterministic CI exits, and the evidence behind each field. For hosted reads during rollout, set `BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app`. [Historical implementation example and CI workflows](guard/examples/) · [MIT license](guard/LICENSE)
+The complete example shows the two historical checks, separate capture and approval, deterministic CI exits, and the evidence behind each field. Guard 1.1.1 requires an explicitly selected HTTPS origin for hosted reads. The interim Railway endpoint is available for staging and production-readiness tests. Set `BLOCKVELLUM_ORIGIN=https://midas-api-staging.up.railway.app`. [Historical implementation example and CI workflows](guard/examples/) · [MIT license](guard/LICENSE)
 
 ## Use the developer clients
 

@@ -1,4 +1,4 @@
-import { addressPattern, check, decimalHeight, lookup, readDocument } from './io.mjs';
+import { addressPattern, check, decimalHeight, hostedOrigin, lookup, readDocument } from './io.mjs';
 import { approve, capture, defaults, evaluate, supported, timestamp, validateLock } from './lock.mjs';
 import { directReader } from './direct-rpc.mjs';
 
@@ -122,8 +122,9 @@ export async function runLock(args) {
       }
     }
   } else {
-    for (const dep of lock.dependencies) {
-      if (dep.chainId !== 8453 || !Object.keys(dep.expect).some((f) => supported.includes(f))) continue;
+    const acquired = lock.dependencies.filter(dep => dep.chainId === 8453 && Object.keys(dep.expect).some(field => supported.includes(field)));
+    if (acquired.length && !direct) hostedOrigin();
+    for (const dep of acquired) {
       try {
         reports.push(await acquire(dep.address, Object.keys(dep.expect)));
       } catch {

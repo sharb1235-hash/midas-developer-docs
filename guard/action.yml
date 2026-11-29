@@ -1,5 +1,5 @@
 name: BlockVellum Guard
-description: Verify a reviewed blockchain dependency lock or a pinned Base contract expectation.
+description: Verify a reviewed dependency lock or Base expectation. Hosted reads require BLOCKVELLUM_ORIGIN.
 inputs:
   lockfile:
     description: Repository-relative path to an approved blockvellum.lock.json

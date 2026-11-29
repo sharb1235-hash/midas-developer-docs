@@ -1,6 +1,6 @@
 {
   "name": "blockvellum-guard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Verify portable blockchain dependency locks against block-specific Base observations",
   "type": "module",
   "bin": {"blockvellum-guard": "./cli.mjs"},

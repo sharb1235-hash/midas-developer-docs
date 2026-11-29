@@ -16,9 +16,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.0
+      - uses: sharb1235-hash/midas-developer-docs/guard@guard-v1.1.1
         with:
           lockfile: blockvellum.lock.json
           block: ${{ inputs.block }}
         env:
+          # Interim staging and production-readiness endpoint. Select your verified origin here.
           BLOCKVELLUM_ORIGIN: https://midas-api-staging.up.railway.app

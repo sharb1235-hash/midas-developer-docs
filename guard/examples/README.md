@@ -17,7 +17,7 @@ The first check returns PASS and exit 0. The second returns DRIFT and exit 1. Th
 
 ## Use the result in automation
 
-- [Post-deployment verification](post-deployment.yml) accepts a deployment block and checks a separately reviewed manifest. Set `BLOCKVELLUM_ORIGIN` to the HTTPS service you have verified or adapt the workflow to read your own authorized provider.
+- [Post-deployment verification](post-deployment.yml) accepts a deployment block and checks a separately reviewed manifest. The example uses the interim Railway staging and production-readiness endpoint. Set `BLOCKVELLUM_ORIGIN` to the HTTPS service you have verified or adapt the workflow to read your own authorized provider.
 - [Scheduled dependency checks](dependency-checks.yml) reads a fresh finalized head from a developer-supplied RPC. Store the endpoint in an Actions secret. Choose a cadence consistent with your provider use limits.
 - [Pre-release verification](pre-release.yml) runs a deterministic historical check on a pull request or manual dispatch. Replace the example with your own reviewed manifest, block, reference time and stored report.
 - [Agent verification](agent-check.mjs) prints a structured decision and preserves the exit policy. Run `node guard/examples/agent-check.mjs` from the public checkout to reproduce the recorded baseline. An agent can read `status`, `blocking` and `dependencies[].fields[].evidence` before it proceeds.
